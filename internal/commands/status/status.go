@@ -6,6 +6,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"sort"
 
 	"konfirm/internal/context"
 	"konfirm/internal/store"
@@ -38,6 +39,7 @@ type report struct {
 	ConfigPath     string
 	ConfigErr      error
 	Allowed        []string
+	Presets        map[string][]string
 	KubectlFound   bool
 	KubecolorFound bool
 	FzfFound       bool
@@ -67,6 +69,23 @@ func renderReport(w io.Writer, r report) {
 		fmt.Fprintln(w, "  allowed for current context:")
 		for _, subcommand := range r.Allowed {
 			fmt.Fprintf(w, "    %s\n", subcommand)
+		}
+	}
+
+	fmt.Fprintln(w, "")
+	fmt.Fprintln(w, "Presets")
+	if r.ConfigErr != nil {
+		fmt.Fprintln(w, "  unavailable due to config error")
+	} else if len(r.Presets) == 0 {
+		fmt.Fprintln(w, "  (none)")
+	} else {
+		names := make([]string, 0, len(r.Presets))
+		for name := range r.Presets {
+			names = append(names, name)
+		}
+		sort.Strings(names)
+		for _, name := range names {
+			fmt.Fprintf(w, "  %s: %v\n", name, r.Presets[name])
 		}
 	}
 
@@ -145,6 +164,7 @@ func collectReport(d deps) (report, int) {
 	if !r.ContextMissing {
 		r.Allowed = cfg.PermanentAllowKubectlSubcmds[r.Context]
 	}
+	r.Presets = cfg.Presets
 
 	return r, 0
 }

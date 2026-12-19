@@ -30,3 +30,13 @@ func GetKubectlSubcommands() []string {
 		"plugin", "version", "completion", "alpha",
 	}
 }
+
+func GetBuiltinPresets() map[string][]string {
+	return map[string][]string{
+		"readonly": {
+			"get", "describe", "logs", "top", "events",
+			"explain", "api-resources", "api-versions",
+			"cluster-info", "version", "diff",
+		},
+	}
+}

@@ -9,6 +9,7 @@ import (
 
 type Config struct {
 	PermanentAllowKubectlSubcmds map[string][]string `json:"permanent_allow_kubectl_subcommands"` // context:subcommand pair
+	Presets                      map[string][]string `json:"presets,omitempty"`                  // preset name:subcommand list
 }
 
 func LoadConfig() (Config, error) {
