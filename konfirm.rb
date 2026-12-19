@@ -5,13 +5,13 @@
 class Konfirm < Formula
   desc "Confirm your kubectl"
   homepage "https://github.com/Jaehyeon1020/konfirm"
-  version "0.9.0"
+  version "0.10.0"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/Jaehyeon1020/konfirm/releases/download/v0.9.0/konfirm_0.9.0_darwin_amd64.tar.gz"
-      sha256 "cdf4de4e5ec3947f0700f17bfedb97f10597bf6e568fabbbd96b014d716ce7c5"
+      url "https://github.com/Jaehyeon1020/konfirm/releases/download/v0.10.0/konfirm_0.10.0_darwin_amd64.tar.gz"
+      sha256 "f80322286365dbcf86f9d731a4937b3dbdfaefc4e4212423a528f9c43bcef241"
 
       define_method(:install) do
         bin.install "konfirm"
@@ -22,8 +22,8 @@ class Konfirm < Formula
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/Jaehyeon1020/konfirm/releases/download/v0.9.0/konfirm_0.9.0_darwin_arm64.tar.gz"
-      sha256 "63aa832e816e605756a61435d7acd6c9053cc84c3fbe3e12ebe1d1019a6c71c3"
+      url "https://github.com/Jaehyeon1020/konfirm/releases/download/v0.10.0/konfirm_0.10.0_darwin_arm64.tar.gz"
+      sha256 "48dbb26c343f07da4c921644f8489273397db94eaee843d0ed28856d1e514161"
 
       define_method(:install) do
         bin.install "konfirm"
@@ -37,8 +37,8 @@ class Konfirm < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/Jaehyeon1020/konfirm/releases/download/v0.9.0/konfirm_0.9.0_linux_amd64.tar.gz"
-      sha256 "c1447b22579a098a5540805eec61cb16123742cbccba1ee193c84dda71ee1e6a"
+      url "https://github.com/Jaehyeon1020/konfirm/releases/download/v0.10.0/konfirm_0.10.0_linux_amd64.tar.gz"
+      sha256 "88d169eed81be3ebedf837e1f502b7d918c694f557333509d077eeef150320b6"
       define_method(:install) do
         bin.install "konfirm"
 
@@ -48,8 +48,8 @@ class Konfirm < Formula
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/Jaehyeon1020/konfirm/releases/download/v0.9.0/konfirm_0.9.0_linux_arm64.tar.gz"
-      sha256 "8c3c8c3b1803079d10d095dda8180cf82dbd4aa46d85d296eace5cd357b98ac6"
+      url "https://github.com/Jaehyeon1020/konfirm/releases/download/v0.10.0/konfirm_0.10.0_linux_arm64.tar.gz"
+      sha256 "0e08bd1fc81018b30fe9c63b036de29bab2495a956035b573e2b227ac522d56b"
       define_method(:install) do
         bin.install "konfirm"
 
